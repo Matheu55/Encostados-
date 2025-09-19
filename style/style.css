@@ -1,0 +1,64 @@
+.Menu {
+    background-color: #7B2CBF;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 20px;
+}
+
+.Menu div {
+    display: flex;
+    gap: 90px;
+}
+
+.Texto_Menu {
+    font-size: larger;
+    text-decoration: none;  
+    color: white;
+}
+
+.Texto_Menu_Marca{
+    font-size: xx-large;
+    text-decoration: none;  
+    color: white;
+}
+
+.Apresentacao {
+    padding: 30px;
+    font-size: 30px;
+    text-align: center; 
+    
+}
+
+.Logo_Menu {
+    width: 95px;
+}
+
+/* CARROSSEL */
+
+/* O contêiner pai que vai esconder o conteúdo */
+section {
+    overflow: hidden;
+}
+
+.Carrossel_imagens {
+    display: flex;
+    width: 200%; /* Ajuste para ter o dobro da largura */
+    gap: 100px;
+    animation: rolar-imagens 20s linear infinite;
+}
+
+.imagem-card {
+    width: 300px; /* Largura de cada imagem */
+    margin: 0 20px; /* Espaço entre as imagens */
+}
+
+/* A animação que faz as imagens se moverem */
+@keyframes rolar-imagens {
+    0% {
+        transform: translateX(0); /* Posição inicial */
+    }
+    100% {
+        transform: translateX(-50%); /* Move 50% para a esquerda para completar um ciclo */
+    }
+}
