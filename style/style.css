@@ -1,3 +1,6 @@
+@import url(Normalize.css);
+@import url(Rodape.css);
+
 .Menu {
   background-color: #7b2cbf;
   display: flex;
