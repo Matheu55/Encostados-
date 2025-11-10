@@ -1,0 +1,82 @@
+@import url(Normalize.css);
+@import url(Rodape.css);
+
+.Menu {
+  background-color: #7b2cbf;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.Menu nav {
+  display: flex;
+  gap: 90px;
+}
+
+.Texto_Menu {
+  font-size: larger;
+  text-decoration: none;
+  color: white;
+}
+
+.Texto_Menu_Marca {
+  font-size: xx-large;
+  text-decoration: none;
+  color: white;
+}
+
+.Apresentacao {
+  padding: 30px;
+  font-size: 30px;
+  text-align: center;
+}
+
+.Logo_Menu {
+  width: 95px;
+}
+
+/* CARROSSEL */
+
+/* O contêiner pai que vai esconder o conteúdo */
+
+.carrossel_imagens {
+  position: relative;
+  overflow-x: auto;
+  overflow: hidden;
+  width: 100%; /* Ajuste para ter o dobro da largura */
+}
+
+.grupo {
+  gap: 25px;
+  padding: 1em;
+  display: flex;
+  width: max-content;
+  animation: rolar-imagens 5s infinite linear;
+}
+.imagem-card {
+  width: 300px; /* Largura de cada imagem */
+  flex: 0 0 5em;
+  margin-right: 25px;
+}
+
+/* A animação que faz as imagens se moverem */
+@keyframes rolar-imagens {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .Logo_Menu {
+    display: none;
+  }
+
+  .Apresentacao,
+  .Enchimento {
+    display: none !important;
+  }
+}
