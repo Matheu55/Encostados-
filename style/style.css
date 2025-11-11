@@ -1,8 +1,17 @@
 @import url(Normalize.css);
 @import url(Rodape.css);
 
+
+:root {
+  --cor-principal: #7b2cbf;
+  --cor-secundaria:#4b0082;
+  --cor-terciaria: #e0aaff;
+  --cor-textoP1: #fff;
+  --cor-textoP2: #333;
+  --cor-fundo: #fff;
+}
 .Menu {
-  background-color: #7b2cbf;
+  background-color: var(--cor-principal);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -17,13 +26,13 @@
 .Texto_Menu {
   font-size: larger;
   text-decoration: none;
-  color: white;
+  color: var(--cor-textoP1);
 }
 
 .Texto_Menu_Marca {
   font-size: xx-large;
   text-decoration: none;
-  color: white;
+  color: var(--cor-textoP1);
 }
 
 .Apresentacao {

@@ -1,13 +1,13 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #fafafa;
-  color: #333;
+  background: var(--cor-fundo);
+  color: var(--cor-textoP1);
 }
 
 footer {
-  background: #4b0082; /* Roxo escuro */
-  color: #fff;
+  background: var(--cor-secundaria); 
+  color: var(--cor-textoP1);
   padding: 30px 20px;
 }
 
@@ -27,7 +27,7 @@ footer {
 h4 {
   margin-bottom: 12px;
   font-size: 16px;
-  border-bottom: 2px solid #fff;
+  border-bottom: 2px solid var(--cor-textoP1);
   display: inline-block;
   padding-bottom: 4px;
 }
@@ -43,12 +43,12 @@ ul li {
 }
 
 ul li a {
-  color: #ddd;
+  color: var(--cor-textoP1);
   text-decoration: none;
 }
 
 ul li a:hover {
-  color: #fff;
+  color: var var(--cor-textoP1);
 }
 
 .socials {
@@ -58,8 +58,8 @@ ul li a:hover {
 }
 
 .socials a {
-  background: #fff;
-  color: #4b0082;
+  background: var(--cor-textoP1);
+  color: var(--cor-secundaria);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -72,12 +72,12 @@ ul li a:hover {
 }
 
 .socials a:hover {
-  background: #eee;
+  background: var(--cor-textoP2);
 }
 
 .footer-bottom {
   text-align: center;
   margin-top: 20px;
   font-size: 14px;
-  color: #ddd;
+  color: var(--cor-textoP1);
 }
