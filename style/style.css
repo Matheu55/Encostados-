@@ -47,13 +47,12 @@
 
 /* CARROSSEL */
 
-/* O contêiner pai que vai esconder o conteúdo */
 
 .carrossel_imagens {
   position: relative;
   overflow-x: auto;
   overflow: hidden;
-  width: 100%; /* Ajuste para ter o dobro da largura */
+  width: 100%; 
 }
 
 .grupo {

@@ -1,12 +1,7 @@
-body {
+.rodape {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: var(--cor-fundo);
-  color: var(--cor-textoP1);
-}
-
-footer {
-  background: var(--cor-secundaria); 
+  background: var(--cor-secundaria);  
   color: var(--cor-textoP1);
   padding: 30px 20px;
 }

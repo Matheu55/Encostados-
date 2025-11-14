@@ -3,7 +3,6 @@
 body {
   font-family: Arial, sans-serif;
   margin: 0;
-  color: var(--cor-textoP1);
   /* padding-bottom: 100px; */
   overflow-x: hidden;
 }
@@ -92,18 +91,6 @@ button {
     color: var(--cor-textoP2);
     line-height: 1.5;
 }
-
-/* footer */
-footer {
-  
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 20px 10px;
-  z-index: 1000;
-}
-
-
 
 
 
