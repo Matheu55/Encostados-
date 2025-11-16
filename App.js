@@ -11,7 +11,7 @@ function salvarEIrParaDetalhes(elementoProduto) {
   const preco = precoElemento ? precoElemento.textContent.replace("R$", "").trim() : "0.00";
 
   const imgElemento = elementoProduto.querySelector(".Produtos-img");
-  const urlImagem = imgElemento ? imgElemento.src.trim() : "/img/default.png";
+  const urlImagem = imgElemento ? imgElemento.src.trim() : "/img/Logo.webp";
 
   const descElemento = elementoProduto.querySelector(".Produtos-descricao");
   const descricao = descElemento ? descElemento.textContent.trim() : "Sem descrição.";
@@ -43,5 +43,4 @@ function carregarProduto() {
   } else {
     document.getElementById("nome-produto").textContent = "Nenhum produto selecionado.";
   }
-
 }
