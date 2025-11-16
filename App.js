@@ -22,7 +22,7 @@ function salvarEIrParaDetalhes(elementoProduto) {
 
   localStorage.setItem("dadosDoBone", dadosDelimitados);
 
-  window.location.href = "pages/produto.html"; 
+  window.location.href = "/pages/produto.html"; 
 }
 
 function carregarProduto() {
@@ -45,3 +45,4 @@ function carregarProduto() {
   }
 
 }
+
