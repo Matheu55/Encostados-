@@ -22,7 +22,7 @@ function salvarEIrParaDetalhes(elementoProduto) {
 
   localStorage.setItem("dadosDoBone", dadosDelimitados);
 
-  window.location.href = "/pages/produto.html"; 
+  window.location.href = "pages/produto.html"; 
 }
 
 function carregarProduto() {
@@ -43,4 +43,5 @@ function carregarProduto() {
   } else {
     document.getElementById("nome-produto").textContent = "Nenhum produto selecionado.";
   }
+
 }
