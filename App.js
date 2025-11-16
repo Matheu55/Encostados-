@@ -43,6 +43,4 @@ function carregarProduto() {
   } else {
     document.getElementById("nome-produto").textContent = "Nenhum produto selecionado.";
   }
-
 }
-
