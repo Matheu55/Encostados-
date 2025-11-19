@@ -105,5 +105,8 @@ button {
   .Logo_Menu {
     display: none;
   }
-
+  .alteracao-tamanho{
+    justify-content: center;
+    width: 175px;
+  }
 }
