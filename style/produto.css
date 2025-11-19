@@ -101,6 +101,7 @@ button {
 
   body {
     padding-bottom: 0;
+  
   }
   .Logo_Menu {
     display: none;
@@ -109,4 +110,9 @@ button {
     justify-content: center;
     width: 175px;
   }
+  #container-detalhes {
+  
+  padding: 30px;
+  gap: 70px;
+}
 }
