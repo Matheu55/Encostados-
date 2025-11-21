@@ -2,8 +2,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  justify-content: center;
   align-items: flex-start;
+  justify-content: center;
   margin: 20px auto;
 }
 
@@ -32,13 +32,13 @@
   padding-bottom: 10px;
 }
 
-.Protudos-descriçao {
+.Protudos-descricao {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
 }
 
-.Produtos-texto-preço {
+.Produtos-texto-preco {
   padding-bottom: 10px;
   
   font-size: 20px;
