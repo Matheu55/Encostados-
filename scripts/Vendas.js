@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Referências aos Elementos (IDs e Classes em Português)
     const telaCarregamento = document.getElementById('tela-carregamento');

@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="Pt-br">
 
@@ -16,19 +19,35 @@
 <body>
     <!-- CABECALHO -->
     <footer class="Menu">
-        <nav>
-            <a href="../index.php" class="Texto_Menu_Marca">Encostados</a>
-            
-        </nav>
+        <div>
+            <nav>
+                <a href="../index.php" class="Texto_Menu_Marca">Encostados</a>
+            </nav>
+        </div>
+        <div>
+            <nav class="Menulogin">
+                <?php if(!empty($_SESSION['nome'])): ?>
+                    <!-- Usuário logado -->
+                    <p href="pages/perfil.php" class="Texto_Menu_Usuario">
+                        <?= htmlspecialchars($_SESSION['nome']); ?>
+                    </p>
+                    <a href="sair.php" class="Texto_Menu">Sair</a>
+                <?php else: ?>
+                    <!-- Usuário não logado -->
+                    <a href="formulario.php" class="Texto_Menu">Login</a>
+                <?php endif; ?>
+            </nav>    
+        </div>
         <img class="Logo_Menu" src="../img/Logo.webp" alt="Logo Encostados">
     </footer>
+
     <!-- Produtos -->
     <br>
     <h1>Produtos disponíveis no estoque:</h1>
     <br>
     <section class="Compre-tamb">
         <?php 
-        require "../conexao.php";
+        require "../includes/conexao.php";
 
         $sql = "SELECT * FROM produtos LIMIT 4";
         $query = mysqli_query($conexao, $sql);
@@ -39,7 +58,10 @@
                 <img class="Produtos-img" src="../<?php echo $p['imagem_url']; ?>" alt="">
                 <p class="Produtos-texto"><?php echo $p['nome']; ?></p>
                 <p class="Produtos-texto-preco">R$ <?php echo number_format($p['preco'], 2, ',', '.'); ?></p>
-                <button class="Produtos-botao">Compre já</button>
+                <button class="Produtos-botao"
+                onclick="window.location.href='produto.php?id=<?php echo $p['id']; ?>'">
+                    Compre já
+                </button>                   
             </div>
         <?php } ?>
     </section>
@@ -54,7 +76,10 @@
                 <img class="Produtos-img" src="../<?php echo $p['imagem_url']; ?>" alt="">
                 <p class="Produtos-texto"><?php echo $p['nome']; ?></p>
                 <p class="Produtos-texto-preco">R$ <?php echo number_format($p['preco'], 2, ',', '.'); ?></p>
-                <button class="Produtos-botao">Compre já</button>
+                <button class="Produtos-botao"
+                onclick="window.location.href='produto.php?id=<?php echo $p['id']; ?>'">
+                    Compre já
+                </button>                
             </div>
         <?php } ?>
     </section>

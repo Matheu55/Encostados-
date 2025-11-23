@@ -1,0 +1,234 @@
+
+/* ////////////////////////// */
+/* CADASTRO!!!! */
+/* ////////////////////////// */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-image: linear-gradient(to right,var(--cor-terciaria),var(--cor-intermediaria),var(--cor-principal), var(--cor-secundaria));
+  margin: 0;
+}
+
+.formulario-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.box_flex{
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 240px;
+} 
+.box-cadastro {
+  color: var(--cor-textoP1);
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 20px;
+  border-radius: 15px;
+  width: 20%;
+
+}
+.box-login {
+  color: var(--cor-textoP1);
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 15px;
+  border-radius: 15px;
+  width: 20%;
+  margin-bottom: auto;
+}
+p {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+fieldset {
+  border: 3px solid var(--cor-secundaria);
+  padding: 0.35em 0.75em 0.625em;
+}
+legend {
+  border: 1px solid var(--cor-secundaria);
+  padding: 10px;
+  text-align: center;
+  background-color: var(--cor-secundaria);
+  border-radius: 8px;
+  font-size: 16px
+}
+.inputBox {
+ 
+  position: relative;
+}
+.inputUser {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--cor-fundo);
+  outline: none;
+  color: var(--cor-fundo);
+  font-size: 15px;
+  width: 100%;
+  letter-spacing: 2px;
+  margin: 5px;
+
+}
+
+.labelInput {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  pointer-events: none;
+  transition: 0.5s;
+}
+.inputUser:focus ~ .labelInput,
+.inputUser:valid ~ .labelInput {
+  top: -20px;
+  font-size: 12px;
+  color: var(--botao2);
+}
+#data_nascimento {
+  border: none;
+  padding: 8px;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+  background-color: var(--cor-terciaria);
+}
+#submit {
+  background-image: linear-gradient(
+    to right,
+    var(--botao2),
+    var(--botao)
+    
+  );
+  width: 100%;
+  border: none;
+  padding: 15px;
+  color: var(--cor-fundo);
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+#submit:hover {
+  background-image: linear-gradient(
+    to right,
+    var(--botao),
+    var(--botao2)
+  );
+}
+
+
+
+
+/* ////////////////////////// */
+/* LOGIN */
+/* ////////////////////////// */
+.login_container{
+  padding: 0.35em 0.75em 0.625em;
+  
+}
+
+
+.login_inputUser {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--cor-fundo);
+  outline: none;
+  color: var(--cor-fundo);
+  font-size: 15px;
+  width: 100%;
+  letter-spacing: 1px;
+  padding: 12px;
+  
+}
+
+.login_titulo{
+  border: 1px solid var(--cor-secundaria);
+  padding: 10px;
+  text-align: center;
+  background-color: var(--cor-secundaria);
+  border-radius: 8px;
+  font-size: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+}
+/* --- ESTILOS DO BLOCO DE LOGIN --- */
+
+
+.box-login .login_inputUser:focus {
+    color: var(--cor-textoP1); 
+    border-bottom: 1px solid var(--botao2); 
+}
+
+
+#submit_login {
+    
+    background-image: linear-gradient(
+        to right,
+        var(--botao), 
+        var(--botao2)
+    );
+    width: 100%;
+    border: none;
+    padding: 15px;
+    color: var(--cor-fundo);
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+/* 4. Efeito hover para o botão de Login */
+#submit_login:hover {
+    background-image: linear-gradient(
+        to right,
+        var(--botao2),
+        var(--botao)
+    );
+}
+.login_inputUser::placeholder {
+    color: var(--cor-textoP1); 
+}
+
+
+@media screen and (max-width: 768px) {
+.inputUser{
+  padding: 0px;
+}
+.box-cadastro{
+  margin: 0px;
+  padding: 100px;
+  display: flex;
+  justify-content: center;
+}
+.inputUser{
+  width: 90%;
+  letter-spacing: 2px;
+  margin: 10px;
+}
+
+
+fieldset{
+  border: 3px solid var(--cor-secundaria);
+  justify-content: center;
+}
+.box-login{
+  margin: 0px;
+  padding: 100px;
+  display: flex;
+  justify-content: center;
+}
+
+.login_titulo{
+  padding:  10px 35px 10px 35px; 
+}
+.login_inputUser{
+  padding-right: 80px;
+  padding-left: 80px;
+  font-size: 10px;
+  width: 20%;
+  letter-spacing: 2px;
+  margin: 5px;
+}
+
+
+
+}

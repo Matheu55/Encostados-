@@ -1,7 +1,46 @@
+<?php
+
+session_start();
+
+require "../includes/conexao.php"; 
+
+// Verifica se tem ID na URL
+if (!isset($_GET['id'])) {
+    die("Produto não encontrado!");
+}
+
+$id = intval($_GET['id']); // protege contra erro
+
+// Busca o produto no banco
+$sql = "SELECT * FROM produtos WHERE id = $id";
+$query = mysqli_query($conexao, $sql);
+
+if (mysqli_num_rows($query) == 0) {
+    die("Produto não existe!");
+}
+
+$produto = mysqli_fetch_assoc($query);
+$logado = !empty($_SESSION['nome']) ? 'true' : 'false';
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+    <script>
+        const usuarioLogado = '<?= $logado; ?>'; 
+
+        function verificarLogin(event) {
+
+            if (usuarioLogado === 'false') {
+                event.preventDefault(); 
+                alert("⚠️ É preciso estar logado para prosseguir com a compra.");
+            } else {
+                window.location.href = 'pagamento.php';
+            }
+        }
+    </script>
+
     <meta charset="UTF-8">
     <title>Detalhes do Produto</title>
     <link rel="shortcut icon" href="../img/Logo.webp" type="image/x-icon">
@@ -14,31 +53,66 @@
 
 <body>
     <!-- CABECALHO -->
-    <header class="Menu">
-        <nav>
-            <a href="../index.php" class="Texto_Menu_Marca">Encostados</a>
-            <a href="produtos.php" class="Texto_Menu">Produtos</a>
-        </nav>
+    <footer class="Menu">
+        <div>
+            <nav>
+                <a href="../index.php" class="Texto_Menu_Marca">Encostados</a>
+                <a href="pages/produtos.php" class="Texto_Menu">Produtos</a>
+            </nav>
+        </div>
+        <div>
+            <nav class="Menulogin">
+                <?php if(!empty($_SESSION['nome'])): ?>
+                    <!-- Usuário logado -->
+                    <p href="pages/perfil.php" class="Texto_Menu_Usuario">
+                        <?= htmlspecialchars($_SESSION['nome']); ?>
+                    </p>
+                    <a href="sair.php" class="Texto_Menu">Sair</a>
+                <?php else: ?>
+                    <!-- Usuário não logado -->
+                    <a href="formulario.php" class="Texto_Menu">Login</a>
+                <?php endif; ?>
+            </nav>    
+        </div>
         <img class="Logo_Menu" src="../img/Logo.webp" alt="Logo Encostados">
-    </header>
+    </footer>
     <!-- PRODUTO -->
     <section id="container-detalhes">
         <div>
-            <img id="imagem-produto" class="alteracao-tamanho" alt="Imagem do Produto" style="max-width: 425px;">
+            <img id="imagem-produto" 
+                class="alteracao-tamanho" 
+                alt="Imagem do Produto" 
+                src="../<?php echo $produto['imagem_url']; ?>"
+                style="max-width: 425px;">
         </div>
 
         <div >
-            <h2 id="nome-produto">Carregando...</h2>
+            <h2 id="nome-produto">
+                <?php echo $produto['nome']; ?>
+            </h2>
+
             <p>
-                <strong>Preço:</strong> <span id="preco-produto">...</span>
+                <strong>Preço:</strong>
+                <span id="preco-produto">
+                    R$
+                    <?php echo number_format($produto['preco'], 2, ',', '.'); ?>
+                </span>
             </p>
+
             <br>
+
             <h3>Descrição:</h3>
-            <p id="descricao-produto">...</p>
+            <p id="descricao-produto">
+                <?php echo $produto['descricao']; ?>
+            </p>
 
             <hr>
-            <a href="pagamento.html"><button  >Comprar Agora</button></a>
+
+            <a href="#" onclick="verificarLogin(event)">
+                <button>Comprar Agora</button>
+            </a>
         </div>
+
 
         <!-- DESCRIÇAO PRODUTO -->
 
@@ -84,8 +158,7 @@
         <section class="descricao-produto">
             <h2>Descrição do Produto</h2>
             <p>
-                Boné impermeável premium, confortável e estiloso para o dia a dia.
-                Ideal para skate, streetwear e uso casual.
+                <?php echo $produto['informacoes'] ?>
             </p>
         </section>
 
@@ -125,7 +198,7 @@
         </div>
     </footer>
 
-    <script src="/App.js"></script>
+    
 </body>
 
 </html>

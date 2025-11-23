@@ -1,3 +1,25 @@
+<?php
+    session_start();
+    require "includes/conexao.php";
+    // print_r($_SESSION);
+    if((!isset($_SESSION['email']) == true) and (!isset($_SESSION['senha']) == true))
+    {
+        unset($_SESSION['email']);
+        unset($_SESSION['senha']);
+    }
+    $logado = isset($_SESSION['email']) ? $_SESSION['email'] : null;
+
+    if(!empty($_GET['search']))
+    {
+        $data = $_GET['search'];
+        $sql = "SELECT * FROM usuarios WHERE id LIKE '%$data%' or nome LIKE '%$data%' or email LIKE '%$data%' ORDER BY id DESC";
+    }
+    else
+    {
+        $sql = "SELECT * FROM usuarios ORDER BY id DESC";
+    }
+    $result = $conexao->query($sql);
+?>
 <!DOCTYPE html>
 <html lang="Pt-br">
 
@@ -14,16 +36,32 @@
 <body> 
     <!-- CABECALHO -->
     <footer class="Menu">
-        <nav>
-            <a href="index.php" class="Texto_Menu_Marca">Encostados</a>
-            <a href="pages/produtos.php" class="Texto_Menu">Produtos</a>
+        <div>
+            <nav>
+                <a href="index.php" class="Texto_Menu_Marca">Encostados</a>
+                <a href="pages/produtos.php" class="Texto_Menu">Produtos</a>
 
-        </nav>
+            </nav>
+        </div>
+        <div>
+            <nav class="Menulogin">
+                <?php if(!empty($_SESSION['nome'])): ?>
+                    <!-- Usuário logado -->
+                    <p href="pages/perfil.php" class="Texto_Menu_Usuario">
+                        <?= htmlspecialchars($_SESSION['nome']); ?>
+                    </p>
+                    <a href="pages/sair.php" class="Texto_Menu">Sair</a>
+                <?php else: ?>
+                    <!-- Usuário não logado -->
+                    <a href="pages/formulario.php" class="Texto_Menu">Login</a>
+                <?php endif; ?>
+            </nav>    
+        </div>
         <img class="Logo_Menu" src="./img/Logo.webp" alt="Logo Encostados">
     </footer>
     <!-- IMAGENS PASSANDO -->
     <div class="Apresentacao">
-        <h1>Mais vendidos Aqui no Encostados:</h1>
+        <h1>Mais Vendidos Aqui no Encostados:</h1>
     </div>
     <section class="carrossel_imagens">
 
@@ -66,25 +104,25 @@
     </div>
     <section class="Compre-tamb">
     <?php
-    require "conexao.php";
+    
 
     $sqlPrimeiros = "SELECT * FROM produtos ORDER BY id ASC LIMIT 4";
     $queryPrimeiros = mysqli_query($conexao, $sqlPrimeiros);
 
-    while ($p = mysqli_fetch_array($queryPrimeiros)) {
+    while ($prim = mysqli_fetch_array($queryPrimeiros)) {
     ?>
         <div class="Produtos">
-            <img class="Produtos-img" src="<?php echo $p['imagem_url']; ?>" alt="">
+            <img class="Produtos-img" src="<?php echo $prim['imagem_url']; ?>" alt="">
             <div>
-                <p class="Produtos-texto"><?php echo $p['nome']; ?></p>
-                <p class="Produtos-texto-preço">R$ <?php echo number_format($p['preco'], 2, ',', '.'); ?></p>
+                <p class="Produtos-texto"><?php echo $prim['nome']; ?></p>
+                <p class="Produtos-texto-preco">R$ <?php echo number_format($prim['preco'], 2, ',', '.'); ?></p>
 
                 <span class="Produtos-descricao" style="display:none;">
                     Boné preto clássico com ajuste confortável.
                 </span>
 
                 <button class="Produtos-botao" 
-                        onclick="window.location.href='pages/produto.php?id=<?php echo $p['id']; ?>'">
+                        onclick="window.location.href='pages/produto.php?id=<?php echo $prim['id']; ?>'">
                     Compre já
                 </button>
 
@@ -118,20 +156,20 @@
     $sqlUltimos = "SELECT * FROM produtos ORDER BY id DESC LIMIT 4";
     $queryUltimos = mysqli_query($conexao, $sqlUltimos);
 
-    while ($u = mysqli_fetch_array($queryUltimos)) {
+    while ($ult = mysqli_fetch_array($queryUltimos)) {
     ?>
         <div class="Produtos">
-            <img class="Produtos-img" src="<?php echo $u['imagem_url']; ?>" alt="">
+            <img class="Produtos-img" src="<?php echo $ult['imagem_url']; ?>" alt="">
             <div>
-                <p class="Produtos-texto"><?php echo $u['nome']; ?></p>
-                <p class="Produtos-texto-preço">R$ <?php echo number_format($u['preco'], 2, ',', '.'); ?></p>
+                <p class="Produtos-texto"><?php echo $ult['nome']; ?></p>
+                <p class="Produtos-texto-preco">R$ <?php echo number_format($ult['preco'], 2, ',', '.'); ?></p>
 
                 <span class="Produtos-descricao" style="display:none;">
                     Boné preto clássico com ajuste confortável.
                 </span>
 
                 <button class="Produtos-botao" 
-                        onclick="window.location.href='pages/produto.php?id=<?php echo $p['id']; ?>'">
+                        onclick="window.location.href='pages/produto.php?id=<?php echo $ult['id']; ?>'">
                     Compre já
                 </button>
               

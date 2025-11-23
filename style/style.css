@@ -1,14 +1,16 @@
 @import url(Normalize.css);
 @import url(Rodape.css);
 
-
 :root {
   --cor-principal: #7b2cbf;
   --cor-secundaria:#4b0082;
   --cor-terciaria: #e0aaff;
+  --cor-intermediaria: #b47cff;
   --cor-textoP1: #fff;
   --cor-textoP2: #333;
   --cor-fundo: #fff;
+  --botao:  #1d3557;
+  --botao2:  dodgerblue;
 }
 .Menu {
   background-color: var(--cor-principal);
@@ -17,7 +19,28 @@
   align-items: center;
   padding: 20px;
 }
+.Menulogin{
+  display: flex;
+  font-size: larger;
+  justify-content: flex-end;
+  text-decoration: none;
+  color: var(--cor-textoP1);
 
+} 
+/* Seu CSS (style.css ou Formulario.css) */
+
+.Texto_Menu_Usuario {
+    /* 1. REMOVE O SUBLINHADO (a linha de baixo) */
+    text-decoration: none; 
+    color: var(--cor-textoP1); 
+    
+    /* Garante que o texto se pareça com texto normal e não com um link padrão */
+    font-weight: bold; /* Opcional: mantém o nome em destaque */
+}
+.Texto_Menu_Usuario:hover {
+    text-decoration: underline; /* Adiciona o sublinhado SOMENTE ao passar o mouse */
+
+}
 .Menu nav {
   display: flex;
   gap: 90px;
@@ -42,6 +65,7 @@
 }
 
 .Logo_Menu {
+
   width: 95px;
 }
 
@@ -63,7 +87,7 @@
   animation: rolar-imagens 5s infinite linear;
 }
 .imagem-card {
-  width: 300px; /* Largura de cada imagem */
+  width: 300px; 
   flex: 0 0 5em;
   margin-right: 25px;
 }
@@ -82,9 +106,13 @@
   .Logo_Menu {
     display: none;
   }
-
+  .Menu{
+    flex-wrap: wrap;
+    gap: 10px;
+  }
   .Apresentacao,
   .Enchimento {
     display: none !important;
   }
 }
+
