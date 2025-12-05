@@ -5,6 +5,12 @@ O Encostados é um site de e-commerce criado como parte da faculdade de **Análi
 
 O projeto foi desenvolvido utilizando **HTML5**,** CSS**, **JavaScript** e **PHP**, aplicando conceitos de front-end e back-end para criar uma aplicação funcional e interativa. Para o gerenciamento de dados, foi utilizado o **MariaDB**, configurado e rodando localmente através do **XAMPP**, garantindo a persistência das informações e o suporte às funcionalidades da loja virtual.
 
+**O site possui duas versões:**
+
+**Versão HTML**, CSS e JavaScript: uma versão estática que apresenta o catálogo de bonés e a interface da loja.
+
+**Versão PHP + MariaDB**: uma versão dinâmica que permite cadastro de usuários, login e autenticação, utilizando banco de dados para armazenar informações de forma persistente.
+
 
 **Funcionalidades:**
 
