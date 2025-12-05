@@ -7,6 +7,15 @@
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
+
+CREATE DATABASE IF NOT EXISTS encostados
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+
+USE encostados;
+
+
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -18,7 +27,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Banco de dados: `encostados`
+-- Banco de dados: `FOLGADOS`
 --
 
 -- --------------------------------------------------------
@@ -49,7 +58,7 @@ INSERT INTO `produtos` (`id`, `nome`, `descricao`, `preco`, `imagem_url`, `estoq
 (5, 'Boné Branco Encostados', 'Clássico branco e preto, tamanho único.', 289.99, 'img/BonéBranco.png', 60, 'Refinado, moderno e cheio de presença. O Boné Branco Encostados traz um visual clean que se destaca em qualquer look. Com o logo Encostados bordado em preto, cria um contraste elegante que valoriza o design. Perfeito para quem gosta de estilo, conforto e autenticidade.'),
 (6, 'Boné Roxo Encostados', 'Roxo forte, estilo vintage.', 200.00, 'img/BonéRoxo.png', 35, 'O Boné Preto Encostados combina estilo, discrição e personalidade. Produzido em tecido resistente e confortável, ele apresenta o icônico logo Encostados bordado em branco, garantindo contraste elegante e visual moderno. Ideal para o dia a dia, treinos ou compor looks casuais, este modelo é versátil e atemporal. Perfeito para quem busca um acessório estiloso, minimalista e cheio de atitude.'),
 (7, 'Boné Preto Encostados', 'Design elegante na cor preta, ideal para qualquer ocasião.', 249.99, 'img/BonéPreto.png', 70, 'O Boné Preto Encostados com logo marrom é a combinação perfeita entre estilo moderno e presença marcante. Seu design totalmente preto cria um visual elegante e robusto, enquanto o bordado marrom do clássico lagarto Encostados adiciona personalidade e contraste na medida certa. Feito com materiais resistentes e acabamento premium, ele entrega conforto, durabilidade e identidade em qualquer ocasião. Ideal para quem gosta de acessórios discretos, mas com forte impacto visual.'),
-(8, 'Boné Begê Encostados', 'Cor roxa vibrante com acabamento de alta qualidade.', 289.99, 'img/BonéBege.png', 25, 'O Boné Preto Encostados combina estilo, discrição e personalidade. Produzido em tecido resistente e confortável, ele apresenta o icônico logo Encostados bordado em branco, garantindo contraste elegante e visual moderno. Ideal para o dia a dia, treinos ou compor looks casuais, este modelo é versátil e atemporal. Perfeito para quem busca um acessório estiloso, minimalista e cheio de atitude.');
+(8, 'Boné Begê Encostados', 'Lindo, perfeito e maravilhoso boné', 289.99, 'img/BonéBege.png', 25, 'O Boné Preto Encostados combina estilo, discrição e personalidade. Produzido em tecido resistente e confortável, ele apresenta o icônico logo Encostados bordado em branco, garantindo contraste elegante e visual moderno. Ideal para o dia a dia, treinos ou compor looks casuais, este modelo é versátil e atemporal. Perfeito para quem busca um acessório estiloso, minimalista e cheio de atitude.');
 
 -- --------------------------------------------------------
 

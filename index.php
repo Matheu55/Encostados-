@@ -68,31 +68,31 @@
         <div class="grupo">
 
             <div>
-                <img class="imagem-card" src="./img/Boné1.png" alt="Descrição do Produto 1">
+                <img class="imagem-card" src="./img/Boné1.png" alt="Bonés do carrossel">
             </div>
             <div>
-                <img class="imagem-card" src="./img/Boné2.png" alt="Descrição do Produto 2">
+                <img class="imagem-card" src="./img/Boné2.png" alt="Bonés do carrossel">
             </div>
             <div>
-                <img class="imagem-card" src="./img/BonéBege.png" alt="Descrição do Produto 3">
-            </div>
-
-            <div>
-                <img class="imagem-card" src="./img/Boné4.png" alt="Descrição do Produto 1">
+                <img class="imagem-card" src="./img/BonéBege.png" alt="Bonés do carrossel">
             </div>
 
             <div>
-                <img class="imagem-card" src="./img/Boné1.png" alt="Descrição do Produto 1">
-            </div>
-            <div>
-                <img class="imagem-card" src="./img/Boné2.png" alt="Descrição do Produto 2">
-            </div>
-            <div>
-                <img class="imagem-card" src="./img/BonéBege.png" alt="Descrição do Produto 3">
+                <img class="imagem-card" src="./img/Boné4.png" alt="Bonés do carrossel">
             </div>
 
             <div>
-                <img class="imagem-card" src="./img/Boné4.png" alt="Descrição do Produto 1">
+                <img class="imagem-card" src="./img/Boné1.png" alt="Bonés do carrossel">
+            </div>
+            <div>
+                <img class="imagem-card" src="./img/Boné2.png" alt="Bonés do carrossel">
+            </div>
+            <div>
+                <img class="imagem-card" src="./img/BonéBege.png" alt="Bonés do carrossel">
+            </div>
+
+            <div>
+                <img class="imagem-card" src="./img/Boné4.png" alt="Bonés do carrossel">
             </div>
 
         </div>
@@ -137,7 +137,7 @@
     <h3 class="Apresentacao">SUA HORA CHEGOU </h3>
     <section class="Enchimento">
         <div>
-            <img class="Enchimento-img" src="./img/Banner.png" alt="">
+            <img class="Enchimento-img" src="./img/Banner.png" alt="Banner">
         </div>
         <div>
             <h2 class="Enchimento-titulo">O CHEFE FICOU MALUCO, PAGUE 4 E LEVE 2</h2>

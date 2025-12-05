@@ -21,7 +21,7 @@ session_start();
         <div>
             <nav>
                 <a href="../index.php" class="Texto_Menu_Marca">Encostados</a>
-                <a href="pages/produtos.php" class="Texto_Menu">Produtos</a>
+                <a href="produtos.php" class="Texto_Menu">Produtos</a>
             </nav>
         </div>
         <div>

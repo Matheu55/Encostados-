@@ -1,22 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Referências aos Elementos (IDs e Classes em Português)
+    // Referências aos Elementos (IDs e Classes em Português)
     const telaCarregamento = document.getElementById('tela-carregamento');
     const conteudoPix = document.getElementById('conteudo-pix');
     const botaoCopiar = document.getElementById('botao-copiar');
     const codigoPixInput = document.getElementById('codigo-pix');
     const elementoTimer = document.getElementById('timer');
 
-    // 2. Simular Tempo de Carregamento (Mostra o QR Code após 2 segundos)
+    // Simular Tempo de Carregamento (Mostra o QR Code após 2 segundos)
     setTimeout(() => {
         telaCarregamento.style.display = 'none';
         conteudoPix.style.display = 'block';
-        iniciarTimer(5 * 60); // Inicia o timer com 5 minutos
+        iniciarTimer(5 * 60); 
     }, 2000); 
 
-    // 3. Funcionalidade de Copiar para a Área de Transferência
+    // Funcionalidade de Copiar para a Área de Transferência
     botaoCopiar.addEventListener('click', () => {
         codigoPixInput.select();
-        codigoPixInput.setSelectionRange(0, 99999); // Para dispositivos móveis
+        codigoPixInput.setSelectionRange(0, 99999); 
 
         try {
             document.execCommand('copy');
